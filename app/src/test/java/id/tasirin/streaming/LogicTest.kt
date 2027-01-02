@@ -464,7 +464,7 @@ class LogicTest {
         // E17 pemilik: hanya mp4 perangkat, proksi ditolak 428.
         // Langsung dari perangkat yang resolve; sync tetap proksi.
         val mp4 = PlaySource(
-            "https://bcdn4.hakunaymatata.com/a.mp4?sign=x",
+            "https://bcdn4.cdn-example-1.com/a.mp4?sign=x",
             "Original Audio",
             480,
             "h264",
@@ -472,12 +472,12 @@ class LogicTest {
             "browser"
         )
         val mp4360 = mp4.copy(
-            url = "https://bcdn4.hakunaymatata.com/b.mp4",
+            url = "https://bcdn4.cdn-example-1.com/b.mp4",
             quality = 360
         )
         assertEquals(mp4.url, Logic.directMp4Url(mp4, listOf(mp4, mp4360)))
         val dash = PlaySource(
-            "https://sbcdn7.hakunaymatata.com/a.mpd",
+            "https://sbcdn7.cdn-example-1.com/a.mpd",
             "Original Audio",
             720,
             "hevc",
@@ -503,7 +503,7 @@ class LogicTest {
         assertEquals(
             "",
             Logic.directMp4Url(
-                mp4.copy(url = "http://bcdn4.hakunaymatata.com/a.mp4"),
+                mp4.copy(url = "http://bcdn4.cdn-example-1.com/a.mp4"),
                 listOf(mp4)
             )
         )
@@ -2436,7 +2436,7 @@ class LogicTest {
         // penuh dijawab pratinjau, identitas kecil ini
         // (device/gaid/build sama) dijawab penuh.
         val fields = Logic.minimalPlayClientInfo(
-            "com.community.oneroom", 50020133, "14",
+            S.PKG, 12345678, "14",
             "0123456789abcdef0123456789abcdef",
             "123e4567-e89b-12d3-a456-426614174000",
             "build-tag"
@@ -2448,13 +2448,13 @@ class LogicTest {
             ),
             fields.map { it.first }
         )
-        assertEquals(50020133, fields[1].second)
+        assertEquals(12345678, fields[1].second)
         assertEquals(
-            "com.community.oneroom/50020133 (Linux; U; " +
+            S.PKG + "/12345678 (Linux; U; " +
                 "Android 14; en_US; Pixel 8; " +
                 "Build/TQ2A.230405.003; Cronet/135.0.7012.3)",
             Logic.minimalPlayUserAgent(
-                "com.community.oneroom", 50020133, "14",
+                S.PKG, 12345678, "14",
                 "Pixel 8"
             )
         )
@@ -3978,8 +3978,8 @@ class LogicTest {
 
     @Test
     fun noticeSempitTuiTidakMembuangJudulSah() {
-        val cdn = "macdn.aoneroom.com/other/"
-        assertTrue(Logic.isBlockedSourceUrl("https://macdn.aoneroom.com/other/notice.mp4", cdn))
+        val cdn = "macdn.example1.com/other/"
+        assertTrue(Logic.isBlockedSourceUrl("https://macdn.example1.com/other/notice.mp4", cdn))
         assertTrue(Logic.isBlockedSourceUrl("https://cdn.example.com/notice.mp4?x=1", ""))
         val hash = "https://cdn.example.com/b164fbfb4347792950bdfbfb563d39d9.mp4"
         assertTrue(Logic.isBlockedSourceUrl(hash, ""))
@@ -4001,7 +4001,7 @@ class LogicTest {
         val bad = listOf(
             ResourceCandidate("r1", 1, 3, "https://cdn.example.com/x.mp4", 720),
             ResourceCandidate("lain", 1, 2, "https://cdn.example.com/x.mp4", 720),
-            ResourceCandidate("r1", 1, 2, "https://macdn.aoneroom.com/other/notice.mp4", 720),
+            ResourceCandidate("r1", 1, 2, "https://macdn.example1.com/other/notice.mp4", 720),
             ResourceCandidate("r1", 1, 2, "http://cdn.example.com/x.mp4", 720),
             ResourceCandidate("r1", 0, 2, "https://cdn.example.com/x.mp4", 720)
         )
